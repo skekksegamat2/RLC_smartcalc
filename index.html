@@ -7,12 +7,6 @@
 
 <title>RLC_smartcalc</title>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-<circle cx='50' cy='50' r='45' fill='%23111827'/>
-<text x='50' y='65' font-size='60' text-anchor='middle' fill='%23facc15'>Ω</text>
-</svg>">
-
 <style>
 
 body{
@@ -26,16 +20,17 @@ margin:0;
 header{
 background:#111827;
 padding:20px;
-font-size:28px;
+font-size:30px;
 font-weight:bold;
 color:#facc15;
 }
 
 .counter{
 font-size:14px;
-color:#ddd;
 margin-top:5px;
 }
+
+/* COMPONENT BUTTON */
 
 .container{
 display:flex;
@@ -47,31 +42,25 @@ margin-top:40px;
 
 .componentBtn{
 width:200px;
-height:150px;
+height:140px;
 border-radius:15px;
 display:flex;
-flex-direction:column;
 align-items:center;
 justify-content:center;
 font-size:22px;
 font-weight:bold;
 cursor:pointer;
 transition:0.3s;
+box-shadow:0 6px 10px rgba(0,0,0,0.4);
 }
 
-.componentBtn span{
-font-size:40px;
-margin-bottom:10px;
+.componentBtn:hover{
+transform:scale(1.08);
 }
 
 .resistor{background:#2563eb;}
 .capacitor{background:#10b981;}
 .inductor{background:#f59e0b;}
-
-.componentBtn:hover{
-transform:scale(1.08);
-box-shadow:0 10px 20px rgba(0,0,0,0.4);
-}
 
 .card{
 background:#111827;
@@ -83,22 +72,32 @@ border-radius:12px;
 display:none;
 }
 
+/* BUTTON */
+
 button{
 padding:10px 15px;
-margin:5px;
+margin:6px;
 border:none;
 border-radius:8px;
 background:#6366f1;
 color:white;
 font-weight:bold;
 cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#4f46e5;
+transform:scale(1.05);
 }
 
 .backBtn{
 background:#ef4444;
 }
 
-select,input{
+/* INPUT */
+
+input,select{
 padding:10px;
 margin:5px;
 border-radius:6px;
@@ -106,17 +105,33 @@ border:none;
 width:80%;
 }
 
+/* RESULT */
+
 .result{
 margin-top:15px;
 font-size:20px;
 color:#fbbf24;
 }
 
+/* REALISTIC RESISTOR */
+
+.resistorWrap{
+display:flex;
+align-items:center;
+justify-content:center;
+margin:20px;
+}
+
+.resistorLead{
+width:60px;
+height:6px;
+background:silver;
+}
+
 .resistorBody{
-width:220px;
+width:200px;
 height:40px;
 background:#e5c07b;
-margin:20px auto;
 border-radius:20px;
 display:flex;
 justify-content:center;
@@ -124,16 +139,24 @@ align-items:center;
 }
 
 .band{
-width:20px;
+width:18px;
 height:40px;
 margin:0 3px;
 }
+
+/* CIRCUIT GRAPHIC */
+
+.circuitGraphic{
+font-size:28px;
+margin:15px;
+}
+
+/* FOOTER */
 
 footer{
 margin-top:40px;
 padding:15px;
 background:#111827;
-color:#ccc;
 font-size:13px;
 }
 
@@ -157,21 +180,20 @@ font-size:13px;
 <div class="container">
 
 <div class="componentBtn resistor" onclick="openComponent('R')">
-<span>⚡</span>
-Perintang
+⚡ Perintang
 </div>
 
 <div class="componentBtn capacitor" onclick="openComponent('C')">
-<span>🔋</span>
-Pemuat
+🔋 Pemuat
 </div>
 
 <div class="componentBtn inductor" onclick="openComponent('L')">
-<span>🌀</span>
-Kearuhan
+🌀 Kearuhan
 </div>
 
 </div>
+
+<!-- RESISTOR MENU -->
 
 <div id="resistorMenu" class="card">
 
@@ -183,15 +205,7 @@ Kearuhan
 
 </div>
 
-<div id="inductorMenu" class="card">
-
-<h3>Kearuhan</h3>
-
-<button onclick="showSection('inductorCodeValue')">Kod Warna → Nilai</button>
-<button onclick="showSection('inductorValueCode')">Nilai → Kod Warna</button>
-<button onclick="showSection('circuit')">Litar Siri / Selari</button>
-
-</div>
+<!-- CAPACITOR MENU -->
 
 <div id="capacitorMenu" class="card">
 
@@ -201,20 +215,42 @@ Kearuhan
 
 </div>
 
+<!-- INDUCTOR MENU -->
+
+<div id="inductorMenu" class="card">
+
+<h3>Kearuhan</h3>
+
+<button onclick="showSection('inductorCode')">Kod Warna → Nilai</button>
+<button onclick="showSection('inductorValue')">Nilai → Kod Warna</button>
+<button onclick="showSection('circuit')">Litar Siri / Selari</button>
+
+</div>
+
+<!-- RESISTOR COLOR -->
+
 <div id="colorValue" class="card">
 
 <button class="backBtn" onclick="openComponent('R')">⬅ Kembali</button>
-
-<h3>Kod Warna → Nilai</h3>
 
 <select id="warna1"></select>
 <select id="warna2"></select>
 <select id="warna3"></select>
 
+<div class="resistorWrap">
+
+<div class="resistorLead"></div>
+
 <div class="resistorBody">
+
 <div id="band1" class="band"></div>
 <div id="band2" class="band"></div>
 <div id="band3" class="band"></div>
+
+</div>
+
+<div class="resistorLead"></div>
+
 </div>
 
 <button onclick="calcResistor()">Kira</button>
@@ -223,23 +259,104 @@ Kearuhan
 
 </div>
 
+<!-- RESISTOR VALUE -->
+
 <div id="valueColor" class="card">
 
 <button class="backBtn" onclick="openComponent('R')">⬅ Kembali</button>
 
-<h3>Nilai → Kod Warna</h3>
+<input id="valueInput" type="number" placeholder="Masukkan Ohm">
 
-<input type="number" id="valueInput" placeholder="Masukkan Ohm">
+<div class="resistorWrap">
+
+<div class="resistorLead"></div>
 
 <div class="resistorBody">
+
 <div id="band4" class="band"></div>
 <div id="band5" class="band"></div>
 <div id="band6" class="band"></div>
+
+</div>
+
+<div class="resistorLead"></div>
+
 </div>
 
 <button onclick="valueToColor()">Kira</button>
 
 <div class="result" id="result2"></div>
+
+</div>
+
+<!-- INDUCTOR COLOR -->
+
+<div id="inductorCode" class="card">
+
+<button class="backBtn" onclick="openComponent('L')">⬅ Kembali</button>
+
+<select id="Lwarna1"></select>
+<select id="Lwarna2"></select>
+<select id="Lwarna3"></select>
+
+<div class="resistorWrap">
+
+<div class="resistorLead"></div>
+
+<div class="resistorBody">
+
+<div id="Lband1" class="band"></div>
+<div id="Lband2" class="band"></div>
+<div id="Lband3" class="band"></div>
+
+</div>
+
+<div class="resistorLead"></div>
+
+</div>
+
+<button onclick="calcInductor()">Kira</button>
+
+<div class="result" id="result4"></div>
+
+</div>
+
+<!-- INDUCTOR VALUE -->
+
+<div id="inductorValue" class="card">
+
+<button class="backBtn" onclick="openComponent('L')">⬅ Kembali</button>
+
+<input id="inductorValueInput" type="number" placeholder="Masukkan µH">
+
+<button onclick="valueToInductor()">Kira</button>
+
+<div class="result" id="result5"></div>
+
+</div>
+
+<!-- CIRCUIT -->
+
+<div id="circuit" class="card">
+
+<button class="backBtn" onclick="hideAll()">⬅ Kembali</button>
+
+<input id="valueList" placeholder="Contoh 10,20,30">
+
+<select id="circuitType">
+<option value="series">Siri</option>
+<option value="parallel">Selari</option>
+</select>
+
+<div class="circuitGraphic">
+
+<span id="circuitDisplay">R — R — R</span>
+
+</div>
+
+<button onclick="calcCircuit()">Kira</button>
+
+<div class="result" id="result3"></div>
 
 </div>
 
@@ -252,11 +369,15 @@ Developed by<br>
 
 <script>
 
-fetch('https://api.countapi.xyz/hit/rlc_smartcalc/app/')
+/* visitor counter */
+
+fetch("https://api.countapi.xyz/hit/rlc_smartcalc/app/")
 .then(res=>res.json())
 .then(data=>{
-document.getElementById("visitorCount").innerHTML=data.value
+document.getElementById("visitorCount").innerText=data.value
 })
+
+/* color code */
 
 const warna={
 hitam:["black",0],
@@ -272,22 +393,30 @@ putih:["white",9]
 }
 
 for(let w in warna){
+
 warna1.innerHTML+=`<option value="${w}">${w}</option>`
 warna2.innerHTML+=`<option value="${w}">${w}</option>`
 warna3.innerHTML+=`<option value="${w}">${w}</option>`
+
+Lwarna1.innerHTML+=`<option value="${w}">${w}</option>`
+Lwarna2.innerHTML+=`<option value="${w}">${w}</option>`
+Lwarna3.innerHTML+=`<option value="${w}">${w}</option>`
+
 }
 
+/* navigation */
+
 function hideAll(){
-document.querySelectorAll('.card').forEach(c=>c.style.display="none")
+document.querySelectorAll(".card").forEach(c=>c.style.display="none")
 }
 
 function openComponent(type){
 
 hideAll()
 
-if(type=="R") resistorMenu.style.display="block"
-if(type=="C") capacitorMenu.style.display="block"
-if(type=="L") inductorMenu.style.display="block"
+if(type==="R") resistorMenu.style.display="block"
+if(type==="C") capacitorMenu.style.display="block"
+if(type==="L") inductorMenu.style.display="block"
 
 }
 
@@ -295,6 +424,8 @@ function showSection(id){
 hideAll()
 document.getElementById(id).style.display="block"
 }
+
+/* resistor */
 
 function calcResistor(){
 
@@ -308,13 +439,15 @@ band3.style.background=warna[warna3.value][0]
 
 let value=(w1*10+w2)*Math.pow(10,w3)
 
-result1.innerHTML=value+" Ω"
+result1.innerText=value+" Ω"
 
 }
 
 function valueToColor(){
 
 let value=parseFloat(valueInput.value)
+
+if(!value)return
 
 let n=value
 let multiplier=0
@@ -333,7 +466,73 @@ band4.style.background=warna[keys[d1]][0]
 band5.style.background=warna[keys[d2]][0]
 band6.style.background=warna[keys[multiplier]][0]
 
-result2.innerHTML=keys[d1]+" - "+keys[d2]+" - "+keys[multiplier]
+result2.innerText=keys[d1]+" - "+keys[d2]+" - "+keys[multiplier]
+
+}
+
+/* inductor */
+
+function calcInductor(){
+
+let w1=warna[Lwarna1.value][1]
+let w2=warna[Lwarna2.value][1]
+let w3=warna[Lwarna3.value][1]
+
+Lband1.style.background=warna[Lwarna1.value][0]
+Lband2.style.background=warna[Lwarna2.value][0]
+Lband3.style.background=warna[Lwarna3.value][0]
+
+let value=(w1*10+w2)*Math.pow(10,w3)
+
+result4.innerText=value+" µH"
+
+}
+
+function valueToInductor(){
+
+let value=parseFloat(inductorValueInput.value)
+
+if(!value)return
+
+let n=value
+let multiplier=0
+
+while(n>=100){
+n/=10
+multiplier++
+}
+
+let d1=Math.floor(n/10)
+let d2=Math.round(n%10)
+
+let keys=Object.keys(warna)
+
+result5.innerText=keys[d1]+" - "+keys[d2]+" - "+keys[multiplier]
+
+}
+
+/* circuit */
+
+function calcCircuit(){
+
+let arr=valueList.value.split(",").map(Number)
+
+let type=circuitType.value
+
+let graphic=""
+
+if(type==="series"){
+graphic="R — R — R"
+result=arr.reduce((a,b)=>a+b,0)
+}
+else{
+graphic="R || R || R"
+result=1/arr.reduce((a,b)=>a+(1/b),0)
+}
+
+circuitDisplay.innerText=graphic
+
+result3.innerText=result.toFixed(2)
 
 }
 
